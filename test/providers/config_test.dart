@@ -218,12 +218,15 @@ void main() {
       notifier.update((state) => state.copyWith(mixedPort: 7899));
 
       notifier.update((state) => state.copyWith(mixedPort: 0, allowLan: true));
-      notifier.value = notifier.value.copyWith(mixedPort: 0, ipv6: true);
+      notifier.value = notifier.value.copyWith(
+        mixedPort: 0,
+        ipv6: Ipv6Mode.on,
+      );
 
       final config = container.read(patchClashConfigProvider);
       expect(config.mixedPort, 7899);
       expect(config.allowLan, isTrue);
-      expect(config.ipv6, isTrue);
+      expect(config.ipv6, Ipv6Mode.on);
     });
   });
 

@@ -211,6 +211,17 @@ extension ServiceFailureL10n on ServiceFailure {
   }
 }
 
+extension Ipv6ModeL10n on Ipv6Mode {
+  String get label {
+    final appLocalizations = currentAppLocalizations;
+    return switch (this) {
+      Ipv6Mode.off => appLocalizations.turnOff,
+      Ipv6Mode.on => appLocalizations.turnOn,
+      Ipv6Mode.auto => appLocalizations.auto,
+    };
+  }
+}
+
 extension TailnetPhaseL10n on TailnetPhase {
   String get label {
     final appLocalizations = currentAppLocalizations;

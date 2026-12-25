@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:fl_clash/enum/enum.dart';
+
 part 'event_dto.dart';
 part 'mesh_dto.dart';
 part 'mitm_query_dto.dart';

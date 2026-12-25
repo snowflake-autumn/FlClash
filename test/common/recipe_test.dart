@@ -101,7 +101,7 @@ void main() {
           redirPort: 7892,
           tproxyPort: 7894,
           allowLan: true,
-          ipv6: true,
+          ipv6: Ipv6Mode.on,
           hosts: {'router.local': '192.168.1.1,192.168.1.2'},
         ),
         appendSystemDns: true,

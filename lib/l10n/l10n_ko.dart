@@ -626,7 +626,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get externalControllerCorsDesc => '웹 대시보드가 다른 사이트에서 연결할 수 있습니다.';
 
   @override
-  String get ipv6Desc => 'IPv6 트래픽은 IPv6가 켜져 있을 때만 수신됩니다.';
+  String get ipv6Desc =>
+      'IPv6가 켜져 있거나 자동이며 현재 네트워크가 IPv6를 지원할 때 IPv6 트래픽을 수신합니다.';
 
   @override
   String get app => '앱';

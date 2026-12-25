@@ -75,7 +75,7 @@ const _tun = ProfileTun(
 const _dns = Dns(
   enable: true,
   listen: '127.0.0.1:1053',
-  ipv6: true,
+  ipv6: Ipv6Mode.auto,
   preferH3: true,
   respectRules: true,
   enhancedMode: DnsMode.redirHost,
@@ -96,7 +96,7 @@ final _patch = defaultClashConfig.copyWith(
   mode: Mode.global,
   allowLan: true,
   logLevel: LogLevel.debug,
-  ipv6: true,
+  ipv6: Ipv6Mode.auto,
   findProcessMode: FindProcessMode.always,
   interfaceNameMode: InterfaceNameMode.custom,
   interfaceName: 'en9',

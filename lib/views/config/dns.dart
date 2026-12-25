@@ -232,9 +232,11 @@ class _DnsOverrideSpec extends OverrideSpec<DnsOverrideKey, Dns> {
       (dns) => dns.useSystemHosts,
       (dns, value) => dns.copyWith(useSystemHosts: value),
     ),
-    DnsOverrideKey.ipv6 => ToggleOverrideField(
+    DnsOverrideKey.ipv6 => OptionsOverrideField(
+      Ipv6Mode.values,
       (dns) => dns.ipv6,
       (dns, value) => dns.copyWith(ipv6: value),
+      labelOf: (mode) => mode.label,
     ),
     DnsOverrideKey.ipv6Timeout => NumberOverrideField(
       (dns) => dns.ipv6Timeout,

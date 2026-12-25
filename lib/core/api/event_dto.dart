@@ -104,7 +104,7 @@ class GeneralSettings {
   final String mode;
   final String logLevel;
   final bool allowLan;
-  final bool ipv6;
+  final Ipv6Mode ipv6;
   final int mixedPort;
   final bool tcpConcurrent;
   final String findProcessMode;
@@ -123,7 +123,7 @@ class GeneralSettings {
     mode: json['mode'] as String,
     logLevel: json['logLevel'] as String,
     allowLan: json['allowLan'] as bool,
-    ipv6: json['ipv6'] as bool,
+    ipv6: Ipv6Mode.parse(json['ipv6']),
     mixedPort: json['mixedPort'] as int,
     tcpConcurrent: json['tcpConcurrent'] as bool,
     findProcessMode: json['findProcessMode'] as String,

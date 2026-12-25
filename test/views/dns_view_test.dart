@@ -192,7 +192,7 @@ void main() {
     await pumpView(tester);
     container
         .read(patchClashConfigProvider.notifier)
-        .update((state) => state.copyWith.dns(ipv6: true));
+        .update((state) => state.copyWith.dns(ipv6: Ipv6Mode.on));
 
     await openAddSheet(tester);
     await tester.tap(find.text('IPv6'));
@@ -287,9 +287,12 @@ void main() {
     await tester.pump();
 
     expect(find.text('IPv6'), findsOneWidget);
-    await tester.tap(find.byType(Switch).last);
-    await tester.pump();
-    expect(config().dns.ipv6, isTrue);
+    expect(config().dns.ipv6, Ipv6Mode.off);
+    await tester.tap(find.text('IPv6'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(currentAppLocalizations.auto));
+    await tester.pumpAndSettle();
+    expect(config().dns.ipv6, Ipv6Mode.auto);
 
     await tester.tap(find.byTooltip(currentAppLocalizations.remove));
     await tester.pumpAndSettle();

@@ -654,7 +654,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les tableaux de bord web peuvent se connecter depuis d’autres sites.';
 
   @override
-  String get ipv6Desc => 'Le trafic IPv6 n’est reçu que si IPv6 est activé.';
+  String get ipv6Desc =>
+      'Le trafic IPv6 est reçu lorsque IPv6 est activé ou en mode Auto et que le réseau actuel prend en charge IPv6.';
 
   @override
   String get app => 'App';

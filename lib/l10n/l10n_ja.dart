@@ -626,7 +626,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get externalControllerCorsDesc => 'Web パネルが他のサイトから接続できるようにします。';
 
   @override
-  String get ipv6Desc => 'IPv6 トラフィックは IPv6 が有効なときだけ受信します。';
+  String get ipv6Desc =>
+      'IPv6 を有効にしているとき、または自動で現在のネットワークが IPv6 に対応しているときに IPv6 トラフィックを受信します。';
 
   @override
   String get app => 'アプリ';

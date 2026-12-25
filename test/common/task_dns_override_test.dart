@@ -17,7 +17,7 @@ const _profileDns = <String, dynamic>{
 
 const _dns = Dns(
   listen: ':1053',
-  ipv6: true,
+  ipv6: Ipv6Mode.on,
   nameserver: ['1.1.1.1'],
   fallbackFilter: FallbackFilter(geoip: true),
 );
@@ -226,7 +226,7 @@ void main() {
 
   group('an emptied nameserver list', () {
     const overrides = ProfileOverrides(
-      dns: Dns(nameserver: [], ipv6: true),
+      dns: Dns(nameserver: [], ipv6: Ipv6Mode.on),
       dnsOverrideKeys: {DnsOverrideKey.nameserver, DnsOverrideKey.ipv6},
     );
 

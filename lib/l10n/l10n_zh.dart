@@ -623,7 +623,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get externalControllerCorsDesc => '允许网页面板从其他网址连接。';
 
   @override
-  String get ipv6Desc => '开启 IPv6 后才会接收 IPv6 流量。';
+  String get ipv6Desc => '开启 IPv6，或设为自动且当前网络支持 IPv6 时，才会接收 IPv6 流量。';
 
   @override
   String get app => '应用';

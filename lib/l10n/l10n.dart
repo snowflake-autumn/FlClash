@@ -1302,7 +1302,7 @@ abstract class AppLocalizations {
   /// No description provided for @ipv6Desc.
   ///
   /// In en, this message translates to:
-  /// **'IPv6 traffic is received only while IPv6 is on.'**
+  /// **'IPv6 traffic is received while IPv6 is on, or while it is auto and the current network supports IPv6.'**
   String get ipv6Desc;
 
   /// No description provided for @app.

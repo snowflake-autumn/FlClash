@@ -114,7 +114,7 @@ final class ConfigPatch {
   final String? findProcessMode;
   final String? mode;
   final LogLevel? logLevel;
-  final bool? ipv6;
+  final Ipv6Mode? ipv6;
   final bool? tcpConcurrent;
   final HostSettings? host;
   final bool? unifiedDelay;
@@ -149,7 +149,7 @@ final class ConfigPatch {
     'findProcessMode': ?findProcessMode,
     'mode': ?mode,
     'logLevel': ?logLevel?.name,
-    'ipv6': ?ipv6,
+    'ipv6': ?ipv6?.toJson(),
     'tcpConcurrent': ?tcpConcurrent,
     ...?host?.toJson(),
     'unifiedDelay': ?unifiedDelay,

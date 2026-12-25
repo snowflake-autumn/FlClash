@@ -26,7 +26,7 @@ void main() {
     final core = concordDefaults('dns');
 
     expect(core['enable'], defaultDns.enable);
-    expect(core['ipv6'], defaultDns.ipv6);
+    expect(core['ipv6'], defaultDns.ipv6.toJson());
     expect(core['use-hosts'], defaultDns.useHosts);
     expect(core['use-system-hosts'], defaultDns.useSystemHosts);
     expect(core['ipv6-timeout'], defaultDns.ipv6Timeout);
@@ -125,7 +125,7 @@ void main() {
     });
 
     test('a saved empty key set wins over edited values', () {
-      final json = const PatchClashConfig(dns: Dns(ipv6: true)).toJson();
+      final json = const PatchClashConfig(dns: Dns(ipv6: Ipv6Mode.on)).toJson();
       json['dns-override-keys'] = <String>[];
 
       expect(_decode(json).dnsOverrideKeys, isEmpty);
@@ -143,7 +143,7 @@ void main() {
 
   group('Dns.applyOverrideYaml', () {
     const dns = Dns(
-      ipv6: true,
+      ipv6: Ipv6Mode.auto,
       nameserverPolicy: {'geosite:cn': 'a, b'},
       fallbackFilter: FallbackFilter(geoipCode: 'US'),
     );
@@ -175,7 +175,7 @@ fallback-filter:
       expect(result.dns.nameserver, ['1.1.1.1']);
       expect(result.dns.fallbackFilter.geoip, isFalse);
       expect(result.dns.fallbackFilter.geoipCode, 'US');
-      expect(result.dns.ipv6, isTrue);
+      expect(result.dns.ipv6, Ipv6Mode.auto);
     });
 
     test('an empty document clears the key set', () {

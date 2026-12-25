@@ -230,6 +230,26 @@ enum DnsCacheAlgorithm { lru, arc }
 
 enum FakeIpFilterMode { blacklist, whitelist, rule }
 
+/// The Core's three-state `ipv6` switch: on, off, or following the host network.
+enum Ipv6Mode {
+  off,
+  on,
+  auto;
+
+  static Ipv6Mode parse(Object? value) => switch (value) {
+    true => Ipv6Mode.on,
+    false => Ipv6Mode.off,
+    'auto' => Ipv6Mode.auto,
+    _ => throw FormatException('Unknown ipv6 mode: $value'),
+  };
+
+  Object toJson() => switch (this) {
+    Ipv6Mode.off => false,
+    Ipv6Mode.on => true,
+    Ipv6Mode.auto => 'auto',
+  };
+}
+
 mixin OverrideKey on Enum {
   String get path;
 

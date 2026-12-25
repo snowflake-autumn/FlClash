@@ -198,7 +198,7 @@
   "externalControllerSecret": "外部控制器密钥",
   "externalControllerCors": "允许跨域访问",
   "externalControllerCorsDesc": "允许网页面板从其他网址连接。",
-  "ipv6Desc": "开启 IPv6 后才会接收 IPv6 流量。",
+  "ipv6Desc": "开启 IPv6，或设为自动且当前网络支持 IPv6 时，才会接收 IPv6 流量。",
   "app": "应用",
   "general": "常规",
   "startupAndBackground": "启动与后台",

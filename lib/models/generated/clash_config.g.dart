@@ -503,7 +503,7 @@ _Dns _$DnsFromJson(Map<String, dynamic> json) => _Dns(
   useHosts: json['use-hosts'] as bool? ?? true,
   useSystemHosts: json['use-system-hosts'] as bool? ?? true,
   respectRules: json['respect-rules'] as bool? ?? false,
-  ipv6: json['ipv6'] as bool? ?? false,
+  ipv6: json['ipv6'] == null ? Ipv6Mode.off : _ipv6ModeFromJson(json['ipv6']),
   ipv6Timeout: (json['ipv6-timeout'] as num?)?.toInt() ?? 100,
   cacheAlgorithm:
       $enumDecodeNullable(
@@ -580,7 +580,7 @@ Map<String, dynamic> _$DnsToJson(_Dns instance) => <String, dynamic>{
   'use-hosts': instance.useHosts,
   'use-system-hosts': instance.useSystemHosts,
   'respect-rules': instance.respectRules,
-  'ipv6': instance.ipv6,
+  'ipv6': _ipv6ModeToJson(instance.ipv6),
   'ipv6-timeout': instance.ipv6Timeout,
   'cache-algorithm': _$DnsCacheAlgorithmEnumMap[instance.cacheAlgorithm]!,
   'cache-max-size': instance.cacheMaxSize,
@@ -1021,88 +1021,87 @@ Map<String, dynamic> _$ClashConfigToJson(_ClashConfig instance) =>
       'sub-rules': instance.subRules,
     };
 
-_PatchClashConfig _$PatchClashConfigFromJson(Map<String, dynamic> json) =>
-    _PatchClashConfig(
-      mixedPort: json['mixed-port'] == null
-          ? defaultMixedPort
-          : _mixedPortFromJson(json['mixed-port']),
-      socksPort: (json['socks-port'] as num?)?.toInt() ?? 0,
-      port: (json['port'] as num?)?.toInt() ?? 0,
-      redirPort: (json['redir-port'] as num?)?.toInt() ?? 0,
-      tproxyPort: (json['tproxy-port'] as num?)?.toInt() ?? 0,
-      mode: $enumDecodeNullable(_$ModeEnumMap, json['mode']) ?? Mode.rule,
-      allowLan: json['allow-lan'] as bool? ?? false,
-      logLevel:
-          $enumDecodeNullable(_$LogLevelEnumMap, json['log-level']) ??
-          LogLevel.error,
-      ipv6: json['ipv6'] as bool? ?? false,
-      findProcessMode:
-          $enumDecodeNullable(
-            _$FindProcessModeEnumMap,
-            json['find-process-mode'],
-            unknownValue: FindProcessMode.strict,
-          ) ??
-          FindProcessMode.strict,
-      interfaceNameMode:
-          $enumDecodeNullable(
-            _$InterfaceNameModeEnumMap,
-            json['interface-name-mode'],
-            unknownValue: InterfaceNameMode.clear,
-          ) ??
-          InterfaceNameMode.clear,
-      interfaceName: json['interface-name'] as String? ?? '',
-      keepAliveInterval:
-          (json['keep-alive-interval'] as num?)?.toInt() ??
-          defaultKeepAliveInterval,
-      keepAliveIdle: (json['keep-alive-idle'] as num?)?.toInt() ?? 15,
-      disableKeepAlive: json['disable-keep-alive'] as bool? ?? false,
-      routingMark: (json['routing-mark'] as num?)?.toInt() ?? 0,
-      unifiedDelay: json['unified-delay'] as bool? ?? true,
-      tcpConcurrent: json['tcp-concurrent'] as bool? ?? true,
-      tun: json['tun'] == null
-          ? defaultTun
-          : Tun.safeFormJson(json['tun'] as Map<String, Object?>?),
-      dns: json['dns'] == null
-          ? defaultDns
-          : Dns.safeDnsFromJson(json['dns'] as Map<String, Object?>),
-      dnsOverrideKeys: json['dns-override-keys'] == null
-          ? const {}
-          : _dnsOverrideKeysFromJson(json['dns-override-keys'] as List),
-      tunOverride: json['tun-override'] == null
-          ? defaultProfileTun
-          : ProfileTun.safeFromJson(
-              json['tun-override'] as Map<String, Object?>,
-            ),
-      tunOverrideKeys: json['tun-override-keys'] == null
-          ? const {}
-          : _tunOverrideKeysFromJson(json['tun-override-keys'] as List),
-      geoXUrl: json['geox-url'] == null
-          ? defaultGeoXUrl
-          : _geoXUrlFromJson(json['geox-url'] as Map<String, Object?>?),
-      globalUa: json['global-ua'] as String?,
-      externalController:
-          $enumDecodeNullable(
-            _$ExternalControllerStatusEnumMap,
-            json['external-controller'],
-          ) ??
-          ExternalControllerStatus.close,
-      secret: json['secret'] as String? ?? '',
-      externalControllerCors: json['external-controller-cors'] as bool? ?? true,
-      hosts:
-          (json['hosts'] as Map<String, dynamic>?)?.map(
-            (k, e) => MapEntry(k, e as String),
-          ) ??
-          const {},
-      geoAutoUpdate: json['geo-auto-update'] as bool? ?? true,
-      geoUpdateInterval: (json['geo-update-interval'] as num?)?.toInt() ?? 24,
-      testUrl: json['test-url'] as String? ?? defaultTestUrl,
-      generalOverrideKeys: json['general-override-keys'] == null
-          ? const {}
-          : _generalOverrideKeysFromJson(json['general-override-keys'] as List),
-      mitm: json['mitm'] == null
-          ? defaultMitm
-          : Mitm.fromJson(json['mitm'] as Map<String, dynamic>),
-    );
+_PatchClashConfig _$PatchClashConfigFromJson(
+  Map<String, dynamic> json,
+) => _PatchClashConfig(
+  mixedPort: json['mixed-port'] == null
+      ? defaultMixedPort
+      : _mixedPortFromJson(json['mixed-port']),
+  socksPort: (json['socks-port'] as num?)?.toInt() ?? 0,
+  port: (json['port'] as num?)?.toInt() ?? 0,
+  redirPort: (json['redir-port'] as num?)?.toInt() ?? 0,
+  tproxyPort: (json['tproxy-port'] as num?)?.toInt() ?? 0,
+  mode: $enumDecodeNullable(_$ModeEnumMap, json['mode']) ?? Mode.rule,
+  allowLan: json['allow-lan'] as bool? ?? false,
+  logLevel:
+      $enumDecodeNullable(_$LogLevelEnumMap, json['log-level']) ??
+      LogLevel.error,
+  ipv6: json['ipv6'] == null ? Ipv6Mode.off : _ipv6ModeFromJson(json['ipv6']),
+  findProcessMode:
+      $enumDecodeNullable(
+        _$FindProcessModeEnumMap,
+        json['find-process-mode'],
+        unknownValue: FindProcessMode.strict,
+      ) ??
+      FindProcessMode.strict,
+  interfaceNameMode:
+      $enumDecodeNullable(
+        _$InterfaceNameModeEnumMap,
+        json['interface-name-mode'],
+        unknownValue: InterfaceNameMode.clear,
+      ) ??
+      InterfaceNameMode.clear,
+  interfaceName: json['interface-name'] as String? ?? '',
+  keepAliveInterval:
+      (json['keep-alive-interval'] as num?)?.toInt() ??
+      defaultKeepAliveInterval,
+  keepAliveIdle: (json['keep-alive-idle'] as num?)?.toInt() ?? 15,
+  disableKeepAlive: json['disable-keep-alive'] as bool? ?? false,
+  routingMark: (json['routing-mark'] as num?)?.toInt() ?? 0,
+  unifiedDelay: json['unified-delay'] as bool? ?? true,
+  tcpConcurrent: json['tcp-concurrent'] as bool? ?? true,
+  tun: json['tun'] == null
+      ? defaultTun
+      : Tun.safeFormJson(json['tun'] as Map<String, Object?>?),
+  dns: json['dns'] == null
+      ? defaultDns
+      : Dns.safeDnsFromJson(json['dns'] as Map<String, Object?>),
+  dnsOverrideKeys: json['dns-override-keys'] == null
+      ? const {}
+      : _dnsOverrideKeysFromJson(json['dns-override-keys'] as List),
+  tunOverride: json['tun-override'] == null
+      ? defaultProfileTun
+      : ProfileTun.safeFromJson(json['tun-override'] as Map<String, Object?>),
+  tunOverrideKeys: json['tun-override-keys'] == null
+      ? const {}
+      : _tunOverrideKeysFromJson(json['tun-override-keys'] as List),
+  geoXUrl: json['geox-url'] == null
+      ? defaultGeoXUrl
+      : _geoXUrlFromJson(json['geox-url'] as Map<String, Object?>?),
+  globalUa: json['global-ua'] as String?,
+  externalController:
+      $enumDecodeNullable(
+        _$ExternalControllerStatusEnumMap,
+        json['external-controller'],
+      ) ??
+      ExternalControllerStatus.close,
+  secret: json['secret'] as String? ?? '',
+  externalControllerCors: json['external-controller-cors'] as bool? ?? true,
+  hosts:
+      (json['hosts'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ) ??
+      const {},
+  geoAutoUpdate: json['geo-auto-update'] as bool? ?? true,
+  geoUpdateInterval: (json['geo-update-interval'] as num?)?.toInt() ?? 24,
+  testUrl: json['test-url'] as String? ?? defaultTestUrl,
+  generalOverrideKeys: json['general-override-keys'] == null
+      ? const {}
+      : _generalOverrideKeysFromJson(json['general-override-keys'] as List),
+  mitm: json['mitm'] == null
+      ? defaultMitm
+      : Mitm.fromJson(json['mitm'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$PatchClashConfigToJson(_PatchClashConfig instance) =>
     <String, dynamic>{
@@ -1114,7 +1113,7 @@ Map<String, dynamic> _$PatchClashConfigToJson(_PatchClashConfig instance) =>
       'mode': _$ModeEnumMap[instance.mode]!,
       'allow-lan': instance.allowLan,
       'log-level': _$LogLevelEnumMap[instance.logLevel]!,
-      'ipv6': instance.ipv6,
+      'ipv6': _ipv6ModeToJson(instance.ipv6),
       'find-process-mode': _$FindProcessModeEnumMap[instance.findProcessMode]!,
       'interface-name-mode':
           _$InterfaceNameModeEnumMap[instance.interfaceNameMode]!,

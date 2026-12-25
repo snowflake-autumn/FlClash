@@ -1479,6 +1479,10 @@ int _mixedPortFromJson(Object? value) => switch (value) {
   _ => defaultMixedPort,
 };
 
+Ipv6Mode _ipv6ModeFromJson(Object? value) => Ipv6Mode.parse(value);
+
+Object? _ipv6ModeToJson(Ipv6Mode mode) => mode.toJson();
+
 int _mtuFromJson(int value) =>
     value > 0 ? value.clamp(minTunMtu, maxTunMtu) : defaultTunMtu;
 
@@ -1532,7 +1536,9 @@ abstract class Dns with _$Dns {
     @Default(true) @JsonKey(name: 'use-hosts') bool useHosts,
     @Default(true) @JsonKey(name: 'use-system-hosts') bool useSystemHosts,
     @Default(false) @JsonKey(name: 'respect-rules') bool respectRules,
-    @Default(false) bool ipv6,
+    @Default(Ipv6Mode.off)
+    @JsonKey(fromJson: _ipv6ModeFromJson, toJson: _ipv6ModeToJson)
+    Ipv6Mode ipv6,
     @Default(100) @JsonKey(name: 'ipv6-timeout') int ipv6Timeout,
     @Default(DnsCacheAlgorithm.lru)
     @JsonKey(name: 'cache-algorithm')
@@ -2462,7 +2468,9 @@ abstract class PatchClashConfig with _$PatchClashConfig {
     @Default(Mode.rule) Mode mode,
     @Default(false) @JsonKey(name: 'allow-lan') bool allowLan,
     @Default(LogLevel.error) @JsonKey(name: 'log-level') LogLevel logLevel,
-    @Default(false) bool ipv6,
+    @Default(Ipv6Mode.off)
+    @JsonKey(fromJson: _ipv6ModeFromJson, toJson: _ipv6ModeToJson)
+    Ipv6Mode ipv6,
     @Default(FindProcessMode.strict)
     @JsonKey(
       name: 'find-process-mode',
