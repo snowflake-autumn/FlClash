@@ -9,7 +9,7 @@
   "findProcessMode": "always",
   "mode": "global",
   "logLevel": "debug",
-  "ipv6": true,
+  "ipv6": "auto",
   "tcpConcurrent": false,
   "externalController": "127.0.0.1:9090",
   "secret": "sample",

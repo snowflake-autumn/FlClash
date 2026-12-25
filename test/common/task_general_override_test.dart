@@ -50,6 +50,17 @@ void main() {
     expect(config['ipv6'], true);
   });
 
+  composedTest('sends ipv6 auto as the string the Core reads', () async {
+    final config = await _configOf(
+      const PatchClashConfig(
+        ipv6: Ipv6Mode.auto,
+        generalOverrideKeys: {GeneralOverrideKey.ipv6},
+      ),
+    );
+
+    expect(config['ipv6'], 'auto');
+  });
+
   composedTest('keeps the test URL out of the profile', () async {
     final config = await _configOf(
       const PatchClashConfig(

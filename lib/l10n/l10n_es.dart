@@ -654,7 +654,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ipv6Desc =>
-      'El tráfico IPv6 solo se recibe mientras IPv6 esté activado.';
+      'El tráfico IPv6 se recibe cuando IPv6 está activado o en modo Automático y la red actual admite IPv6.';
 
   @override
   String get app => 'App';

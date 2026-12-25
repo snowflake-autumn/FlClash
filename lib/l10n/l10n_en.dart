@@ -645,7 +645,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Web dashboards can connect from other sites.';
 
   @override
-  String get ipv6Desc => 'IPv6 traffic is received only while IPv6 is on.';
+  String get ipv6Desc =>
+      'IPv6 traffic is received while IPv6 is on, or while it is auto and the current network supports IPv6.';
 
   @override
   String get app => 'App';

@@ -198,7 +198,7 @@
   "externalControllerSecret": "External controller secret",
   "externalControllerCors": "Allow cross-origin access",
   "externalControllerCorsDesc": "Web dashboards can connect from other sites.",
-  "ipv6Desc": "IPv6 traffic is received only while IPv6 is on.",
+  "ipv6Desc": "IPv6 traffic is received while IPv6 is on, or while it is auto and the current network supports IPv6.",
   "app": "App",
   "general": "General",
   "startupAndBackground": "Startup and background",

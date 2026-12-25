@@ -13,7 +13,7 @@ compose:
       value: false
     - op: "replace"
       path: "/ipv6"
-      value: true
+      value: "auto"
     - op: "replace"
       path: "/log-level"
       value: "debug"
@@ -268,7 +268,7 @@ compose:
       value: true
     - op: "replace"
       path: "/dns/ipv6"
-      value: true
+      value: "auto"
     - op: "replace"
       path: "/dns/ipv6-timeout"
       value: 100

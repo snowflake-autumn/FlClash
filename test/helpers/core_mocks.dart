@@ -17,7 +17,7 @@ GeneralSettings generalSettings({
   String mode = 'rule',
   String logLevel = 'error',
   bool allowLan = false,
-  bool ipv6 = false,
+  Ipv6Mode ipv6 = Ipv6Mode.off,
   int mixedPort = 7890,
   bool tcpConcurrent = true,
   String findProcessMode = 'strict',

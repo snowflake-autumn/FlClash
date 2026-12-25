@@ -643,7 +643,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Веб-панели смогут подключаться с других сайтов.';
 
   @override
-  String get ipv6Desc => 'Трафик IPv6 принимается, только когда IPv6 включён.';
+  String get ipv6Desc =>
+      'Трафик IPv6 принимается, когда IPv6 включён или установлен в режим «Авто», а текущая сеть поддерживает IPv6.';
 
   @override
   String get app => 'Приложение';

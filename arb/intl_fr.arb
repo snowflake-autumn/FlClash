@@ -198,7 +198,7 @@
   "externalControllerSecret": "Secret du contrôleur externe",
   "externalControllerCors": "Autoriser l’accès cross-origin",
   "externalControllerCorsDesc": "Les tableaux de bord web peuvent se connecter depuis d’autres sites.",
-  "ipv6Desc": "Le trafic IPv6 n’est reçu que si IPv6 est activé.",
+  "ipv6Desc": "Le trafic IPv6 est reçu lorsque IPv6 est activé ou en mode Auto et que le réseau actuel prend en charge IPv6.",
   "app": "App",
   "general": "Général",
   "startupAndBackground": "Démarrage et arrière-plan",

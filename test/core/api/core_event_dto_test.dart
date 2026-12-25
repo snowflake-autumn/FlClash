@@ -1,4 +1,5 @@
 import 'package:fl_clash/core/api/dto.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -38,6 +39,16 @@ void main() {
     'findProcessMode': 'strict',
   };
 
+  test('GeneralStateDto reads auto ipv6 and keeps bools', () {
+    final state = GeneralStateDto.fromJson({
+      ...settings,
+      'ipv6': 'auto',
+      'seq': 1,
+      'selections': <String, dynamic>{},
+    });
+    expect(state.general.ipv6, Ipv6Mode.auto);
+  });
+
   test('GeneralStateDto reads fellBack and defaults it to false', () {
     final normal = GeneralStateDto.fromJson({
       ...settings,
@@ -46,6 +57,7 @@ void main() {
     });
     expect(normal.fellBack, isFalse);
     expect(normal.general.mixedPort, 7890);
+    expect(normal.general.ipv6, Ipv6Mode.off);
     expect(normal.selections, {'Proxy': 'HK'});
 
     final fallback = GeneralStateDto.fromJson({

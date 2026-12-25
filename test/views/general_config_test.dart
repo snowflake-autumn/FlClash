@@ -112,7 +112,7 @@ void main() {
         .read(patchClashConfigProvider.notifier)
         .update(
           (state) => state.copyWith(
-            ipv6: true,
+            ipv6: Ipv6Mode.on,
             generalOverrideKeys: {GeneralOverrideKey.ipv6},
           ),
         );

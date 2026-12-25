@@ -105,7 +105,7 @@ final Map<String, _Call> _calls = {
       findProcessMode: 'strict',
       mode: 'rule',
       logLevel: LogLevel.info,
-      ipv6: true,
+      ipv6: Ipv6Mode.auto,
       tcpConcurrent: true,
       host: HostSettings(
         externalController: '127.0.0.1:9090',

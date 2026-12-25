@@ -198,7 +198,7 @@
   "externalControllerSecret": "外部コントローラーのシークレット",
   "externalControllerCors": "クロスオリジンアクセスを許可",
   "externalControllerCorsDesc": "Web パネルが他のサイトから接続できるようにします。",
-  "ipv6Desc": "IPv6 トラフィックは IPv6 が有効なときだけ受信します。",
+  "ipv6Desc": "IPv6 を有効にしているとき、または自動で現在のネットワークが IPv6 に対応しているときに IPv6 トラフィックを受信します。",
   "app": "アプリ",
   "general": "一般",
   "startupAndBackground": "起動とバックグラウンド",

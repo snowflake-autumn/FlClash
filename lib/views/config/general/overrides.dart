@@ -77,9 +77,11 @@ class _GeneralOverrideSpec
           (config) => config.tcpConcurrent,
           (config, value) => config.copyWith(tcpConcurrent: value),
         ),
-        GeneralOverrideKey.ipv6 => ToggleOverrideField(
+        GeneralOverrideKey.ipv6 => OptionsOverrideField(
+          Ipv6Mode.values,
           (config) => config.ipv6,
           (config, value) => config.copyWith(ipv6: value),
+          labelOf: (mode) => mode.label,
         ),
       };
 }

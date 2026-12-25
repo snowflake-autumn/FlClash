@@ -995,7 +995,7 @@ void main() {
         GeneralOverrideKey.ipv6,
       });
       expect(config.tcpConcurrent, false);
-      expect(config.ipv6, false);
+      expect(config.ipv6, Ipv6Mode.off);
       expect(config.unifiedDelay, true);
     });
 
@@ -1029,7 +1029,7 @@ void main() {
     test('only picked keys reach the Core live', () {
       final patch = _patchOf(
         defaultClashConfig.copyWith(
-          ipv6: true,
+          ipv6: Ipv6Mode.on,
           tcpConcurrent: false,
           generalOverrideKeys: {GeneralOverrideKey.ipv6},
         ),
@@ -1058,7 +1058,7 @@ void main() {
         findProcessMode: FindProcessMode.always,
         mode: Mode.global,
         logLevel: LogLevel.debug,
-        ipv6: true,
+        ipv6: Ipv6Mode.on,
         tcpConcurrent: false,
         externalController: ExternalControllerStatus.open,
         secret: 'secret',
@@ -1098,7 +1098,7 @@ void main() {
         defaultClashConfig.copyWith(routingMark: 6666),
         defaultClashConfig.copyWith(globalUa: 'ua'),
         defaultClashConfig.copyWith(hosts: const {'a.test': '1.1.1.1'}),
-        defaultClashConfig.copyWith(dns: defaultDns.copyWith(ipv6: true)),
+        defaultClashConfig.copyWith(dns: defaultDns.copyWith(ipv6: Ipv6Mode.on)),
         defaultClashConfig.copyWith(
           tunOverrideKeys: {TunOverrideKey.strictRoute},
         ),

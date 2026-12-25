@@ -167,6 +167,7 @@ enum EditorSchema {
 
 const _str = YamlSchema.scalar();
 const _bool = YamlSchema.scalar(['true', 'false']);
+const _ipv6 = YamlSchema.scalar(['true', 'false', 'auto']);
 const _strList = YamlSchema.list(_str);
 const _policy = YamlSchema.of(YamlScalar.policy);
 const _outbound = YamlSchema.of(YamlScalar.outbound);
@@ -1397,7 +1398,7 @@ const _dns = YamlSchema.map({
   'enable': _bool,
   'listen': YamlSchema.scalar(['0.0.0.0:1053']),
   'listen-routing-mark': _str,
-  'ipv6': _bool,
+  'ipv6': _ipv6,
   'ipv6-timeout': _str,
   'prefer-h3': _bool,
   'cache-algorithm': YamlSchema.scalar(concordDnsCacheAlgorithm),
@@ -1945,7 +1946,7 @@ const clashConfigSchema = YamlSchema.map({
   'skip-auth-prefixes': _strList,
   'mode': YamlSchema.scalar(concordMode),
   'log-level': YamlSchema.scalar(concordLogLevel),
-  'ipv6': _bool,
+  'ipv6': _ipv6,
   'unified-delay': _bool,
   'tcp-concurrent': _bool,
   'find-process-mode': YamlSchema.scalar(concordFindProcessMode),

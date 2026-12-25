@@ -198,7 +198,7 @@
   "externalControllerSecret": "Clave del controlador externo",
   "externalControllerCors": "Permitir acceso de origen cruzado",
   "externalControllerCorsDesc": "Los paneles web pueden conectarse desde otros sitios.",
-  "ipv6Desc": "El tráfico IPv6 solo se recibe mientras IPv6 esté activado.",
+  "ipv6Desc": "El tráfico IPv6 se recibe cuando IPv6 está activado o en modo Automático y la red actual admite IPv6.",
   "app": "App",
   "general": "General",
   "startupAndBackground": "Inicio y segundo plano",
